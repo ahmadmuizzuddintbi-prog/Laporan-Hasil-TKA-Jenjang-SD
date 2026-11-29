@@ -48,6 +48,7 @@ h3{font:700 15px/1.3 var(--font-body)}
 .link{border:0;background:var(--p-blue);color:var(--navy);font-weight:700;font-size:13px;border-radius:999px;padding:6px 13px;flex:none}
 .link:hover{background:#CBE4F7}
 .row{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.row.r-6-6{align-items:start}
 
 /* bilah atas */
 .topbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
@@ -204,8 +205,44 @@ details.how ul{margin:10px 0 2px;padding-left:20px;display:flex;flex-direction:c
 .gh h2::before{content:"";width:5px;height:24px;border-radius:3px;background:var(--pencil);flex:none}
 .gh p{font-size:14.5px;color:var(--ink2);margin-top:3px;padding-left:15px}
 .gt{min-width:0}
-@media (min-width:700px){ #dates.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;align-items:start} }
 @media (min-width:1280px){ #groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start} #groups .grp+.grp{margin-top:0} #groups .grp-h{padding:12px;gap:4px 10px} #groups .gv em{display:none} #groups .gt b{font-size:16px} }
+
+/* bidang kemampuan: warna identitas */
+.grp{border:1.5px solid color-mix(in srgb,var(--gc,#1F6FA8) 40%,#fff);border-top:6px solid var(--gc,#1F6FA8)}
+.grp-h{background:var(--gp,#E6F2FB)}
+.grp .gi{background:var(--gc);color:#fff}
+.grp .meter{background:color-mix(in srgb,var(--gc) 16%,#fff)}
+.grp .meter i{background:var(--gc)}
+.grp .sub{position:relative;padding-left:20px}
+.grp .sub::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:5px;border-radius:0 5px 5px 0;background:var(--gc)}
+.grp .code{background:var(--gc);color:#fff}
+.grp-b{border-top:1px solid color-mix(in srgb,var(--gc) 30%,#fff)}
+.gkey{margin-top:14px;display:flex;flex-direction:column;gap:9px;font-size:13px;color:var(--ink2)}
+.gk-row{display:flex;flex-wrap:wrap;gap:6px 16px}
+.gk{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:var(--navy)}
+.gk i{display:block;width:5px;height:18px;border-radius:3px}
+.gkey .chip{pointer-events:none}
+
+/* penanda pada kotak perjalanan belajar */
+.tile .mk{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;align-items:center;gap:3px;pointer-events:none}
+.tile .mk i{display:block;width:6px;height:6px;border-radius:2px;background:currentColor;opacity:.6}
+.tile .mk i.l{width:8px;height:8px;border-radius:50%;background:var(--pencil);opacity:1;box-shadow:0 0 0 1.5px #fff}
+.tile .mk i.l.ok{background:#2FA566}
+.key2{margin-top:8px}
+
+/* blok belajar di rumah di jendela pertemuan */
+.bahan{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.bahan h3{font:600 17px var(--font-display);color:var(--navy)}
+.bh{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px 12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff}
+.bh .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--p-blue);color:var(--blue)}
+.bh .ic svg{width:21px;height:21px}
+.bh.lat .ic{background:var(--p-peach);color:#C8801A}
+.bh.done{background:linear-gradient(160deg,#DDF3E4,#F6FCF8);border-color:#CFEBD8}
+.bh.done .ic{background:#2FA566;color:#fff}
+.bh b{display:block;font:600 16px var(--font-display);color:var(--navy)}
+.bh .s{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:13.5px;color:var(--ink2)}
+.bh .pt{grid-column:1/-1;font-size:14px;color:var(--ink2)}
+.bh .btn{grid-column:1/-1;justify-content:center}
 
 /* latihan soal (tautan Google Form) */
 .lat-prog{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 14px;font-size:14px;color:var(--ink2)}
@@ -281,7 +318,7 @@ details.how ul{margin:10px 0 2px;padding-left:20px;display:flex;flex-direction:c
 .keyline i{display:block;width:14px;height:14px;border-radius:50%}
 
 /* perjalanan */
-.grid27{display:grid;grid-template-columns:repeat(9,1fr);gap:6px}
+.grid27{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}
 .tile{position:relative;aspect-ratio:1/1;border-radius:12px;border:2px solid transparent;font:600 16px var(--font-display);display:grid;place-items:center;padding:0;min-width:0}
 .tile.selesai{background:var(--blue);color:#fff}.tile.selesai:hover{background:#1E6A9F}
 .tile.akan{background:var(--p-indigo);color:#34459E}.tile.akan:hover{background:#D5DCF7}
@@ -306,7 +343,7 @@ details.how ul{margin:10px 0 2px;padding-left:20px;display:flex;flex-direction:c
 .empty{background:var(--none-bg);color:var(--ink2);border-radius:14px;padding:12px 14px;font-size:14.5px}
 
 /* sidebar dan menu bawah */
-.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .bottom button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 1px;border-radius:14px;font-size:11px;font-weight:600;color:var(--ink2)}
 .bottom button svg{width:22px;height:22px}
 .bottom button[aria-current="true"]{background:var(--p-blue);color:var(--navy)}
@@ -350,9 +387,9 @@ dialog::backdrop{background:rgba(19,37,58,.52)}
   .who{order:4}
   .m-logo{order:1}
   .mats{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .grid27{grid-template-columns:repeat(27,1fr);gap:5px}
-  .tile{font-size:13px;border-radius:9px}
+  .tile{font-size:15px;border-radius:11px}
   .tile .pn{width:18px;height:8px;right:-4px;top:-7px}
+  .tile .mk{bottom:3px;gap:2px}.tile .mk i{width:5px;height:5px}.tile .mk i.l{width:7px;height:7px}
   dialog{margin:auto;border-radius:26px}
 }
 /* desktop: sidebar */
@@ -405,11 +442,6 @@ dialog::backdrop{background:rgba(19,37,58,.52)}
       <div class="who" id="who"></div>
     </header>
 
-    <div class="sim" id="simbar" hidden>
-      <span><b>Tampilan simulasi.</b> Isinya data contoh S00 dari file Excel Anda. Setelah disetujui, halaman ini disambungkan ke Google Sheets.</span>
-      <button type="button" id="simclose">Tutup</button>
-    </div>
-
     <main id="app" style="display:contents" aria-live="polite">
       <p class="err" id="loading">Memuat laporan…</p>
     </main>
@@ -443,9 +475,9 @@ const LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaQAAAEZCAMAAADvxqGs
 
 /* ============ BAHAN TETAP ============ */
 const GROUPS = [
-  {nama:'Pemahaman Tekstual',     ket:'Memahami isi bacaan', subs:['1.1','1.2','1.3','1.4'], ic:'book'},
-  {nama:'Pemahaman Inferensial',  ket:'Menyimpulkan dan memaknai', subs:['2.1','2.2','2.3'], ic:'bulb'},
-  {nama:'Evaluasi dan Apresiasi', ket:'Menilai dan menanggapi bacaan', subs:['3.1','3.2','3.3'], ic:'star'}
+  {nama:'Pemahaman Tekstual',     ket:'Memahami isi bacaan', subs:['1.1','1.2','1.3','1.4'], ic:'book', c:'#1F6FA8', p:'#E6F2FB'},
+  {nama:'Pemahaman Inferensial',  ket:'Menyimpulkan dan memaknai', subs:['2.1','2.2','2.3'], ic:'bulb', c:'#6247C4', p:'#EFEAFC'},
+  {nama:'Evaluasi dan Apresiasi', ket:'Menilai dan menanggapi bacaan', subs:['3.1','3.2','3.3'], ic:'star', c:'#BE3D75', p:'#FCE9F1'}
 ];
 const SUBS = {
   '1.1':['Kosakata umum dan khusus','Membedakan kata umum (buah) dan kata khusus (apel, jeruk).'],
@@ -564,7 +596,7 @@ function build(data){
 }
 
 /* ============ TAMPILAN ============ */
-const NAV=[['ringkasan','Ringkasan','home'],['nilai','Hasil belajar','chart'],['kemampuan','Kemampuan','book'],['pertemuan','Jadwal','cal'],['materi','Materi','folder'],['latihan','Latihan soal','pencil']];
+const NAV=[['ringkasan','Ringkasan','home'],['nilai','Hasil belajar','chart'],['kemampuan','Kemampuan','book'],['pertemuan','Jadwal','cal']];
 function spark(vals,color){
   if(vals.length<2) return '';
   const W=160,H=42,p=4, mx=Math.max(...vals,1), mn=Math.min(...vals);
@@ -594,7 +626,6 @@ function render(){
     <div class="hero-txt">
       <span class="k">Laporan perkembangan belajar, ${esc(s.kelas)}</span>
       <h1>${esc(s.nama)}</h1>
-      ${s.kode==='S00'?'<span class="chip info">Data contoh. Angka di halaman ini hanya ilustrasi.</span>':''}
       ${M.avg==null?'':chip(lvAll)}
       <p class="lead">${esc(lead)}</p>
       <div class="cta">
@@ -663,16 +694,28 @@ function render(){
   <section class="card" id="kemampuan">
     <div class="card-h"><div><h2>Kemampuan membaca per bidang</h2><p>Soal TKA mengukur tiga kemampuan. Tekan satu bidang untuk melihat bagian-bagiannya.</p></div></div>
     <div id="groups"></div>
+    <div class="gkey" id="gkey"></div>
   </section>
   </div>
 
   <div class="gw" id="pertemuan">
     <div class="gh"><h2 role="heading" aria-level="2">Jadwal belajar</h2><p>Pertemuan yang sudah dan akan berjalan, serta tanggal penting menuju TKA.</p></div>
+  <section class="card" id="perjalanan">
+    <div class="card-h"><div><h2>Perjalanan belajar</h2><p>${D.jadwal.length} pertemuan sampai TKA. Tekan sebuah angka untuk melihat isi pertemuan, materi, dan latihan soalnya.</p></div></div>
+    <div class="grid27" id="grid"></div>
+    <div class="key">
+      <span><i style="background:var(--blue)"></i>Sudah dilaksanakan</span>
+      <span><i style="background:#fff;border:2px solid var(--pencil)"></i>Berikutnya</span>
+      <span><i style="background:var(--p-indigo)"></i>Akan datang</span>
+      <span><i style="border:2px dashed #B3C3D3"></i>Libur</span>
+    </div>
+    <div class="key key2">
+      <span><i style="width:7px;height:7px;border-radius:2px;background:#5B7088;margin:0 4px"></i>Ada materi</span>
+      <span><i style="width:9px;height:9px;border-radius:50%;background:var(--pencil);margin:0 3px"></i>Ada latihan soal, belum dikerjakan</span>
+      <span><i style="width:9px;height:9px;border-radius:50%;background:#2FA566;margin:0 3px"></i>Latihan soal sudah selesai</span>
+    </div>
+  </section>
   <div class="row r-6-6">
-    <section class="card">
-      <div class="card-h"><div><h2>Pertemuan terbaru</h2><p>Tekan satu pertemuan untuk melihat isinya.</p></div><button type="button" class="link" data-go="perjalanan">Lihat semua</button></div>
-      <div class="ml" id="recent"></div>
-    </section>
     <section class="card">
       <div class="cal-h"><h3 id="calt"></h3><div class="nv"><button type="button" id="calp" aria-label="Bulan sebelumnya">${IC.left}</button><button type="button" id="caln" aria-label="Bulan berikutnya">${IC.right}</button></div></div>
       <div class="cal" id="cal"></div>
@@ -682,40 +725,15 @@ function render(){
         <span><i style="background:var(--p-peach);border:1px solid var(--pencil)"></i>Hari TKA</span>
       </div>
     </section>
+    <section class="card" id="tanggal">
+      <div class="card-h"><div><h2>Tanggal penting menuju TKA</h2><p>Dari pengumuman resmi, dapat berubah. Tentor akan memberi kabar bila ada perubahan.</p></div></div>
+      <div class="dl" id="dates"></div>
+    </section>
   </div>
-  <section class="card" id="perjalanan">
-    <div class="card-h"><div><h2>Perjalanan belajar</h2><p>${D.jadwal.length} pertemuan sampai TKA. Tekan sebuah angka untuk melihat isi pertemuannya.</p></div></div>
-    <div class="grid27" id="grid"></div>
-    <div class="key">
-      <span><i style="background:var(--blue)"></i>Sudah dilaksanakan</span>
-      <span><i style="background:#fff;border:2px solid var(--pencil)"></i>Berikutnya</span>
-      <span><i style="background:var(--p-indigo)"></i>Akan datang</span>
-      <span><i style="border:2px dashed #B3C3D3"></i>Libur</span>
-    </div>
-  </section>
-  <section class="card" id="tanggal">
-    <div class="card-h"><div><h2>Tanggal penting menuju TKA</h2><p>Dari pengumuman resmi, dapat berubah. Tentor akan memberi kabar bila ada perubahan.</p></div></div>
-    <div class="dl" id="dates"></div>
-  </section>
   </div>
+`;
 
-  <div class="gw" id="materi">
-    <div class="gh"><h2 role="heading" aria-level="2">Belajar di rumah</h2><p>Materi untuk dibaca ulang, lalu latihan soal untuk dikerjakan.</p></div>
-  <section class="card">
-    <div class="card-h"><div><h2>Kumpulan materi</h2><p>Bahan belajar tiap pertemuan, bisa dibuka ulang di rumah.</p></div></div>
-    <div class="mats" id="mats"></div>
-    <div id="matmore" style="margin-top:12px" hidden><button type="button" class="btn tint" id="matbtn">Tampilkan semua materi</button></div>
-  </section>
-  <section class="card" id="latihan">
-    <div class="card-h"><div><h2>Latihan soal</h2><p>Soal tiap pertemuan, dikerjakan lewat Google Form. Tekan Kerjakan latihan untuk membukanya.</p></div></div>
-    <div class="lat-note">${IC.pencil}<span>Form terbuka di tab baru. Kerjakan dengan tenang, lalu tekan Kirim di bagian bawah Form. Setelah itu tentor menandai latihan sebagai Sudah selesai dan hasilnya dibahas bersama.</span></div>
-    <div class="lat-prog" id="latprog"></div>
-    <div class="lats" id="lats"></div>
-    <div id="latmore" style="margin-top:12px" hidden><button type="button" class="btn tint" id="latbtn">Tampilkan semua latihan</button></div>
-  </section>
-  </div>`;
-
-  renderGroups(); renderLatihan(); renderGrid(); renderMateri(); renderDates(); renderRecent();
+  renderGroups(); renderGrid(); renderDates();
   CAL={ym:clampYM(CAL&&CAL.ym!=null?CAL.ym:M.today.getFullYear()*12+M.today.getMonth())}; renderCal();
   SEL=M.last?M.last.p:null; drawChart(); renderPick(); renderTable();
   renderChrome();
@@ -735,7 +753,13 @@ const clampYM=ym=>{const a=pd(D.jadwal[0].tanggal), b=pd(D.tenggat.length?D.teng
   return Math.min(Math.max(ym,a.getFullYear()*12+a.getMonth()),b.getFullYear()*12+b.getMonth())};
 
 function bar(v,t){return `<div class="meter"><i style="width:${Math.min(1,v)*100}%"></i><u style="left:${t*100}%"></u></div>`}
+function renderGkey(){
+  $('#gkey').innerHTML=`<div class="gk-row">${GROUPS.map(g=>`<span class="gk"><i style="background:${g.c}"></i>${esc(g.nama)}</span>`).join('')}</div>
+    <p>Warna bingkai dan batang menandai bidangnya. Label di bawah tiap bagian menunjukkan penguasaan, dan garis jingga pada batang adalah target.</p>
+    <div class="gk-row">${chip('good')}${chip('mid')}${chip('work')}${chip('none')}</div>`;
+}
 function renderGroups(){
+  renderGkey();
   const t=M.target, wide=matchMedia('(min-width:700px)').matches;
   $('#groups').innerHTML=GROUPS.map((g,gi)=>{
     const have=g.subs.map(c=>M.stat[c]).filter(Boolean);
@@ -746,8 +770,8 @@ function renderGroups(){
           <div class="sub-name"><span class="code">${c==='P'?'Paket':c}</span><div><b>${esc(SUBS[c][0])}</b><span>${esc(SUBS[c][1])}</span></div></div>
           ${st?`<span class="sub-pct">${pct(st.v)}</span>`:''}</div>
         ${bar(st?st.v:0,t)}
-        <div class="sub-foot">${chip(l,l==='none'&&M.J.some(j=>j.status==='Selesai'&&j.fokus.split(',').map(x=>x.trim()).includes(c))?'Nilai belum dicatat':undefined)}<span>${st?`${st.n} latihan, nilai terakhir ${st.last}`:esc(M.whenTrained(c))}</span>${latSub(c)?`<a class="link" href="${esc(safeUrl(latSub(c).link))}" target="_blank" rel="noopener">${IC.ext}Latihan soal</a>`:''}</div></div>`}).join('');
-    return `<div class="grp g${gi}">
+        <div class="sub-foot">${chip(l,l==='none'&&M.J.some(j=>j.status==='Selesai'&&j.fokus.split(',').map(x=>x.trim()).includes(c))?'Nilai belum dicatat':undefined)}<span>${st?`${st.n} latihan, nilai terakhir ${st.last}`:esc(M.whenTrained(c))}</span></div></div>`}).join('');
+    return `<div class="grp g${gi}" style="--gc:${g.c};--gp:${g.p}">
       <button type="button" class="grp-h" aria-expanded="${wide||gi===0}" aria-controls="gb${gi}" data-g="${gi}">
         <span class="gi">${IC[g.ic]}</span>
         <span class="gt"><b>${esc(g.nama)}</b><small>${esc(g.ket)}</small></span>
@@ -755,16 +779,6 @@ function renderGroups(){
         ${bar(v||0,t)}
       </button>
       <div class="grp-b" id="gb${gi}" data-open="${wide||gi===0?1:0}">${body}</div></div>`}).join('');
-}
-function renderRecent(){
-  const rows=[]; if(M.next) rows.push(M.next);
-  rows.push(...M.J.filter(j=>j.status==='Selesai').sort((a,b)=>b.no-a.no).slice(0,4));
-  $('#recent').innerHTML=rows.map(j=>{
-    const st=M.stateOf(j), sc=M.scored.find(n=>n.p===j.no);
-    const right=sc?`<span class="chip ${level(sc.nilai/100,M.target)}">Nilai ${sc.nilai}</span>`:st==='berikut'?`<span class="chip mid">Berikutnya</span>`:`<span class="chip none">${short(j.date)}</span>`;
-    return `<button type="button" class="mi" data-no="${j.no}"><span class="ic ${st}">${st==='selesai'?IC.check:st==='berikut'?IC.pencil:IC.cal}</span>
-      <span><b>${esc(j.materi)}</b><span class="d">Pertemuan ${j.no}, ${esc(long(j.date))}</span></span>${right}</button>`}).join('')
-    ||'<div class="empty">Belum ada pertemuan.</div>';
 }
 function renderCal(){
   const ym=CAL.ym, y=Math.floor(ym/12), m=ym%12;
@@ -789,40 +803,13 @@ function renderCal(){
 function renderGrid(){
   $('#grid').innerHTML=M.J.map(j=>{
     const st=M.stateOf(j), sc=M.scored.find(n=>n.p===j.no);
-    const lab=`Pertemuan ${j.no}, ${long(j.date)}, ${j.materi}`+(sc?`, nilai ${sc.nilai}`:'');
-    return `<button type="button" class="tile ${st}" data-no="${j.no}" aria-label="${esc(lab)}" title="${esc(short(j.date)+': '+j.materi)}">${j.no}${st==='berikut'?`<span class="pn">${PEN}</span>`:''}</button>`}).join('');
+    const mt=M.mat[j.no], hasM=!!(mt&&mt.tampil&&(mt.link||mt.ringkasan)), lt=latFor(j.no);
+    const lab=`Pertemuan ${j.no}, ${long(j.date)}, ${j.materi}`+(sc?`, nilai ${sc.nilai}`:'')+(hasM?', ada materi':'')+(lt?(lt.selesai?', latihan soal sudah selesai':', latihan soal belum dikerjakan'):'');
+    const mk=(hasM||lt)?`<span class="mk" aria-hidden="true">${hasM?'<i class="m"></i>':''}${lt?`<i class="l${lt.selesai?' ok':''}"></i>`:''}</span>`:'';
+    return `<button type="button" class="tile ${st}" data-no="${j.no}" aria-label="${esc(lab)}" title="${esc(short(j.date)+': '+j.materi)}">${j.no}${mk}${st==='berikut'?`<span class="pn">${PEN}</span>`:''}</button>`}).join('');
 }
-let MAT_ALL=false, LAT_ALL=false;
 const latList=()=>(D.latihan||[]).filter(l=>l.tampil&&safeUrl(l.link)).sort((a,b)=>((+!!a.selesai)-(+!!b.selesai))||(b.no-a.no));
 const latFor=n=>latList().find(l=>l.no===n);
-const latSub=c=>latList().find(l=>{const j=M.byNo[l.no]; return j&&j.fokus.split(',').map(s=>s.trim()).includes(c)});
-function renderLatihan(){
-  const rows=latList(), shown=LAT_ALL?rows:rows.slice(0,6), nd=rows.filter(l=>l.selesai).length;
-  $('#latprog').innerHTML=rows.length?`<span><b>${nd}</b> dari ${rows.length} latihan sudah selesai${nd===rows.length?'. Semua sudah dikerjakan.':''}</span><div class="meter" aria-hidden="true"><i style="width:${nd/rows.length*100}%;background:#2FA566"></i></div>`:'';
-  let ki=0;
-  $('#lats').innerHTML=shown.length?shown.map(l=>{
-    const j=M.byNo[l.no]; if(!j) return '';
-    const done=!!l.selesai, kc=done?'done':'k'+[0,1,3][ki++%3];
-    const subs=j.fokus&&j.fokus!=='—'?j.fokus.split(',').map(s=>s.trim()).filter(c=>SUBS[c]&&c!=='P'):[];
-    return `<article class="lt ${kc}"><div class="lt-top"><span class="ic">${done?IC.check:IC.pencil}</span>
-      <div><button type="button" class="t" data-no="${l.no}">${esc(j.materi)}</button><div class="d">Pertemuan ${l.no}, ${short(j.date)}</div></div></div>
-      <div class="meta">${done?`<span class="chip good">${IC.check}Sudah selesai</span>`:'<span class="chip none">Belum dikerjakan</span>'}${l.jumlah?`<span class="chip">${l.jumlah} soal</span>`:''}${l.menit?`<span class="chip">Sekitar ${l.menit} menit</span>`:''}${subs.map(c=>`<span class="chip">${esc(c)} ${esc(SUBS[c][0])}</span>`).join('')}</div>
-      ${l.petunjuk&&!done?`<p class="pt">${esc(l.petunjuk)}</p>`:''}
-      <a class="btn${done?' tint':''}" href="${esc(safeUrl(l.link))}" target="_blank" rel="noopener">${IC.ext}${done?'Buka lagi':'Kerjakan latihan'}</a></article>`}).join('')
-    :'<div class="empty" style="grid-column:1/-1">Latihan soal akan muncul di sini setelah tentor menerbitkannya.</div>';
-  $('#latmore').hidden=LAT_ALL||rows.length<=6;
-}
-function renderMateri(){
-  const rows=D.materi.filter(m=>m.tampil&&(m.link||m.ringkasan)).sort((a,b)=>b.no-a.no);
-  const shown=MAT_ALL?rows:rows.slice(0,8);
-  $('#mats').innerHTML=shown.length?shown.map((m,i)=>{
-    const j=M.byNo[m.no], u=safeUrl(m.link);
-    return `<div class="mat k${i%4}"><span class="ic">${IC.book}</span>
-      <div><button type="button" class="t" data-no="${m.no}">${esc(j.materi)}</button><div class="d">Pertemuan ${m.no}, ${short(j.date)}</div></div>
-      ${u?`<a class="btn tint" href="${esc(u)}" target="_blank" rel="noopener">${IC.ext}Buka materi</a>`:`<button type="button" class="btn tint" data-no="${m.no}">Lihat ringkasan</button>`}</div>`}).join('')
-    :'<div class="empty" style="grid-column:1/-1">Materi akan muncul di sini setelah tentor menerbitkannya.</div>';
-  $('#matmore').hidden=MAT_ALL||rows.length<=8;
-}
 function renderDates(){
   const rows=[...D.tenggat].sort((a,b)=>a.mulai.localeCompare(b.mulai)).map(r=>({r,a:pd(r.mulai),b:pd(r.selesai)}));
   const up=rows.filter(x=>M.today<=x.b), past=rows.filter(x=>M.today>x.b);
@@ -920,6 +907,16 @@ function openMeeting(n){
     }
     if(!body) body=`<div class="empty">${st==='selesai'?'Rincian pertemuan ini belum diisi tentor.':'Isi pertemuan akan tampil setelah pertemuan berlangsung.'}</div>`;
   }
+  const lt=latFor(n);
+  const bahanItems=[
+    u?`<div class="bh"><span class="ic">${IC.book}</span><div><b>Materi</b><span class="s">Bahan bacaan pertemuan ini</span></div>
+        <a class="btn tint" href="${esc(u)}" target="_blank" rel="noopener">${IC.ext}Buka materi</a></div>`:'',
+    lt?`<div class="bh lat${lt.selesai?' done':''}"><span class="ic">${lt.selesai?IC.check:IC.pencil}</span>
+        <div><b>Latihan soal</b><span class="s">${lt.selesai?`<span class="chip good">${IC.check}Sudah selesai</span>`:'<span class="chip none">Belum dikerjakan</span>'}${lt.jumlah?`<span class="chip">${lt.jumlah} soal</span>`:''}${lt.menit?`<span class="chip">Sekitar ${lt.menit} menit</span>`:''}</span></div>
+        ${lt.petunjuk&&!lt.selesai?`<p class="pt">${esc(lt.petunjuk)} Form terbuka di tab baru.</p>`:''}
+        <a class="btn${lt.selesai?' tint':''}" href="${esc(safeUrl(lt.link))}" target="_blank" rel="noopener">${IC.ext}${lt.selesai?'Buka lagi':'Kerjakan latihan'}</a></div>`:''
+  ].join('');
+  const bahan=`<div class="bahan"><h3>Belajar di rumah</h3>${bahanItems||'<div class="empty">Materi dan latihan soal untuk pertemuan ini belum tersedia.</div>'}</div>`;
   const prev=M.byNo[n-1], nx=M.byNo[n+1];
   $('#dlg-body').innerHTML=`
     <div class="dlg-h">
@@ -927,12 +924,11 @@ function openMeeting(n){
       <span class="d">${esc(long(j.date))}</span>
       <div class="chips"><span class="chip ${stK}">${esc(stTxt)}</span>
         ${sc?`<span class="chip ${level(sc.nilai/100,M.target)}">${LV[level(sc.nilai/100,M.target)].ic}Nilai ${sc.nilai}</span>`:''}
-        ${h?`<span class="chip ${h==='H'?'good':h==='A'?'work':'mid'}">${HADIR[h]}</span>`:''}
-        ${latFor(n)?.selesai?`<span class="chip good">${IC.check}Latihan selesai</span>`:''}</div>
+        ${h?`<span class="chip ${h==='H'?'good':h==='A'?'work':'mid'}">${HADIR[h]}</span>`:''}</div>
       ${fokus?`<span class="d">Bidang yang dilatih: ${esc(fokus)}</span>`:''}
     </div>
     ${body}
-    ${u||latFor(n)?`<div class="chips">${u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${IC.ext}Buka materi</a>`:''}${latFor(n)?`<a class="btn soft" href="${esc(safeUrl(latFor(n).link))}" target="_blank" rel="noopener">${IC.pencil}${latFor(n).selesai?'Buka latihan lagi':'Kerjakan latihan soal'}</a>`:''}</div>`:''}
+    ${st==='libur'?'':bahan}
     <div class="dlg-nav">
       <button type="button" class="btn tint" ${prev?`data-no="${prev.no}"`:'disabled style="opacity:.4"'}>Sebelumnya</button>
       <button type="button" class="btn tint" ${nx?`data-no="${nx.no}"`:'disabled style="opacity:.4"'}>Berikutnya</button>
@@ -955,14 +951,11 @@ document.addEventListener('click',e=>{
   if(t.dataset.no && !t.disabled){ $('#results').hidden=true; openMeeting(+t.dataset.no); return }
   if(t.id==='calp'){CAL.ym=clampYM(CAL.ym-1);renderCal();return}
   if(t.id==='caln'){CAL.ym=clampYM(CAL.ym+1);renderCal();return}
-  if(t.id==='matbtn'){MAT_ALL=true;renderMateri();return}
-  if(t.id==='latbtn'){LAT_ALL=true;renderLatihan();return}
   if(t.id==='ask'){ if(CONFIG.WA) window.open('https://wa.me/'+CONFIG.WA,'_blank','noopener'); else toast('Tombol ini akan membuka WhatsApp tentor setelah nomornya diisi di pengaturan.'); return }
 });
 function goto(id){ document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}) }
 $('#dlg-x').addEventListener('click',()=>$('#dlg').close());
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').close()});
-$('#simclose').addEventListener('click',()=>$('#simbar').hidden=true);
 $('#refresh').addEventListener('click',async ev=>{
   const b=ev.currentTarget; b.classList.add('spin'); setTimeout(()=>b.classList.remove('spin'),800);
   if(!CONFIG.API_URL){ toast('Ini tampilan simulasi. Di versi asli, tombol ini mengambil data terbaru dari Google Sheets.'); return }
@@ -1013,7 +1006,6 @@ async function load(manual){
     const keep=SEL, ym=CAL&&CAL.ym; render(); if(ym!=null){CAL.ym=clampYM(ym);renderCal()}
     if(manual&&keep){SEL=keep;drawChart();renderPick()}
     $('#updated').textContent='Diperbarui '+stamp(D.updatedAt);
-    $('#simbar').hidden=!D.demo;
     if(manual) toast('Data sudah diperbarui.');
   }catch(err){
     const m=String(err&&err.message||'');
