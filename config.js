@@ -1,7 +1,4 @@
-/* PENGATURAN WEBSITE - hanya dua baris ini yang perlu Anda isi. */
 window.APP_CONFIG = {
-  // 1. Alamat web app dari Apps Script (berakhiran /exec). Contoh: "https://script.google.com/macros/s/AKfycb.../exec"
-  API_URL: "",
-  // 2. Nomor WhatsApp tentor untuk tombol "Tanya tentor", format 62 tanpa tanda plus dan tanpa nol di depan. Contoh: "6281234567890"
-  WA: ""
+  API_URL: "https://script.google.com/macros/s/AKfycbz1MDeOpXcmg0ZN--J5Sysl034-dfV7qKhgyFrKuHlJZHh_qwaz3WBMd07VYwegI4oimw/exec",
+  WA: "6282226480387"
 };
