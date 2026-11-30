@@ -230,19 +230,25 @@ details.how ul{margin:10px 0 2px;padding-left:20px;display:flex;flex-direction:c
 .tile .mk i.l.ok{background:#2FA566}
 .key2{margin-top:8px}
 
-/* blok belajar di rumah di jendela pertemuan */
-.bahan{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px}
-.bahan h3{font:600 17px var(--font-display);color:var(--navy)}
-.bh{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px 12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff}
-.bh .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--p-blue);color:var(--blue)}
-.bh .ic svg{width:21px;height:21px}
-.bh.lat .ic{background:var(--p-peach);color:#C8801A}
-.bh.done{background:linear-gradient(160deg,#DDF3E4,#F6FCF8);border-color:#CFEBD8}
-.bh.done .ic{background:#2FA566;color:#fff}
-.bh b{display:block;font:600 16px var(--font-display);color:var(--navy)}
-.bh .s{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:13.5px;color:var(--ink2)}
-.bh .pt{grid-column:1/-1;font-size:14px;color:var(--ink2)}
-.bh .btn{grid-column:1/-1;justify-content:center}
+/* kartu berdiri sendiri di jendela pertemuan */
+.bk{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:18px;padding:14px;background:#fff}
+.bk-h{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center}
+.bk-h .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--p-blue);color:var(--blue)}
+.bk-h .ic svg{width:21px;height:21px}
+.bk-h h3{font:600 17px var(--font-display);color:var(--navy)}
+.bk-h .s{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:13.5px;color:var(--ink2)}
+.bk .btn{justify-content:center}
+.bk .pt{font-size:14px;color:var(--ink2)}
+.bk.hasil .ic{background:var(--good-bg);color:var(--good-ink)}
+.bk.lat .ic{background:var(--p-peach);color:#C8801A}
+.bk.lat.done{background:linear-gradient(160deg,#DDF3E4,#F6FCF8);border-color:#CFEBD8}
+.bk.lat.done .ic{background:#2FA566;color:#fff}
+.bk.pem.on{background:linear-gradient(160deg,#E2F0FA,#F7FBFE);border-color:#BBD8EC}
+.bk.pem.on .ic{background:var(--blue);color:#fff}
+.bk.pem.lock{border-style:dashed;background:#F7F9FB}
+.bk.pem.lock .ic{background:var(--none-bg);color:var(--none-ink)}
+.bk.pem.lock .pt{color:var(--ink)}
+.bk .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--navy)}
 
 /* latihan soal (tautan Google Form) */
 .lat-prog{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 14px;font-size:14px;color:var(--ink2)}
@@ -510,6 +516,8 @@ const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
 const svg=(p,sw=2.4)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const IC={
   check:svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>',3),
+  lock:svg('<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',2.4),
+  sync:svg('<path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/>',2.6),
   near:svg('<path d="M7 17 17 7M9 7h8v8"/>',3),
   pencil:svg('<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/>',2.6),
   dash:svg('<path d="M6 12h12"/>',3),
@@ -888,35 +896,46 @@ function renderTable(){
 }
 
 /* ----- rincian pertemuan (tanpa catatan tentor dan PR) ----- */
-function openMeeting(n){
+function openMeeting(n,keep){
   const j=M.byNo[n]; if(!j) return;
   const st=M.stateOf(j), jr=M.jur[n]||{}, mt=M.mat[n]||{}, sc=M.scored.find(x=>x.p===n), h=D.hadir[n];
   const stTxt={selesai:'Sudah dilaksanakan',libur:'Libur',akan:'Akan datang',berikut:'Pertemuan berikutnya',tunggu:'Menunggu laporan',batal:'Tidak berlangsung'}[st];
   const stK={selesai:'good',libur:'none',akan:'info',berikut:'mid',tunggu:'mid',batal:'none'}[st];
   const fokus=j.fokus&&j.fokus!=='—'?j.fokus.split(',').map(s=>s.trim()).map(c=>SUBS[c]?SUBS[c][0]:c).join(', '):'';
   const blk=(t,html)=>html?`<div class="blk"><h3>${t}</h3>${html}</div>`:'';
-  const u=safeUrl(mt.link);
+  const bk=(cls,ic,title,sub,inner)=>`<section class="bk ${cls}"><div class="bk-h"><span class="ic">${ic}</span><div><h3>${title}</h3>${sub?`<span class="s">${sub}</span>`:''}</div></div>${inner}</section>`;
+  const u=safeUrl(mt.link), lt=latFor(n);
   let body='';
   if(st==='libur') body=`<div class="empty">Tidak ada pertemuan pada tanggal ini. Pertemuan berikutnya mengikuti jadwal.</div>`;
   else{
-    if(mt.tampil) body+=blk('Yang dipelajari',`<p>${esc(mt.ringkasan)}</p>`);
-    if(mt.tampil&&mt.poin?.length) body+=blk('Poin penting',`<ul>${mt.poin.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`);
-    if(st==='selesai'){
-      body+=blk('Sudah dikuasai',jr.dikuasai?`<p>${esc(jr.dikuasai)}</p>`:'');
-      body+=blk('Masih perlu dilatih',jr.kendala?`<p>${esc(jr.kendala)}</p>`:'');
+    /* 1. hasil pertemuan */
+    if(st==='selesai'&&(jr.dikuasai||jr.kendala))
+      body+=bk('hasil',IC.flag,'Hasil pertemuan','Catatan dari tentor',blk('Sudah dikuasai',jr.dikuasai?`<p>${esc(jr.dikuasai)}</p>`:'')+blk('Masih perlu dilatih',jr.kendala?`<p>${esc(jr.kendala)}</p>`:''));
+    /* 2. materi berdiri sendiri */
+    if(mt.tampil&&(mt.ringkasan||mt.poin?.length||u))
+      body+=bk('mat',IC.book,'Materi','Bahan bacaan pertemuan ini',
+        (mt.ringkasan?blk('Yang dipelajari',`<p>${esc(mt.ringkasan)}</p>`):'')+
+        (mt.poin?.length?blk('Poin penting',`<ul>${mt.poin.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`):'')+
+        (u?`<a class="btn tint" href="${esc(u)}" target="_blank" rel="noopener">${IC.ext}Buka materi</a>`:''));
+    /* 3. latihan soal berdiri sendiri */
+    if(lt){
+      const skor=lt.selesai&&lt.skor!=null?`<span class="chip info">${IC.star}Skor ${lt.skor}${lt.maks?' dari '+lt.maks:''}</span>`:'';
+      body+=bk('lat'+(lt.selesai?' done':''),lt.selesai?IC.check:IC.pencil,'Latihan soal',
+        (lt.selesai?`<span class="chip good">${IC.check}Sudah selesai</span>`:'<span class="chip none">Belum dikerjakan</span>')+skor+
+        (lt.jumlah?`<span class="chip">${lt.jumlah} soal</span>`:'')+(lt.menit&&!lt.selesai?`<span class="chip">Sekitar ${lt.menit} menit</span>`:''),
+        (lt.petunjuk&&!lt.selesai?`<p class="pt">${esc(lt.petunjuk)} Form terbuka di tab baru.</p>`:'')+
+        `<a class="btn${lt.selesai?' tint':''}" href="${esc(safeUrl(lt.link))}" target="_blank" rel="noopener">${IC.ext}${lt.selesai?'Buka lagi':'Kerjakan latihan'}</a>`);
+      /* 4. pembahasan: terbuka otomatis setelah latihan terkirim */
+      const pu=lt.selesai?safeUrl(lt.pembahasan):'';
+      if(pu) body+=bk('pem on',IC.bulb,'Pembahasan soal','<span class="chip good">'+IC.check+'Sudah terbuka</span>',
+        `<p class="pt">Pembahasan sudah bisa dibuka karena latihan soal sudah dikirim.</p><a class="btn" href="${esc(pu)}" target="_blank" rel="noopener">${IC.ext}Buka pembahasan</a>`);
+      else if(lt.selesai) body+=bk('pem',IC.bulb,'Pembahasan soal','<span class="chip mid">Belum diterbitkan</span>',
+        `<p class="pt">Latihan soal sudah dikirim. Pembahasan belum diunggah tentor. Cek lagi nanti.</p>`);
+      else if(lt.adaPembahasan) body+=bk('pem lock',IC.lock,'Pembahasan soal','<span class="chip none">Terkunci</span>',
+        `<p class="pt">Terbuka otomatis setelah latihan soal dikirim. Sudah mengerjakan? Tekan Segarkan.</p><button type="button" class="btn ghost" data-act="sync">${IC.sync}Segarkan</button>`);
     }
     if(!body) body=`<div class="empty">${st==='selesai'?'Rincian pertemuan ini belum diisi tentor.':'Isi pertemuan akan tampil setelah pertemuan berlangsung.'}</div>`;
   }
-  const lt=latFor(n);
-  const bahanItems=[
-    u?`<div class="bh"><span class="ic">${IC.book}</span><div><b>Materi</b><span class="s">Bahan bacaan pertemuan ini</span></div>
-        <a class="btn tint" href="${esc(u)}" target="_blank" rel="noopener">${IC.ext}Buka materi</a></div>`:'',
-    lt?`<div class="bh lat${lt.selesai?' done':''}"><span class="ic">${lt.selesai?IC.check:IC.pencil}</span>
-        <div><b>Latihan soal</b><span class="s">${lt.selesai?`<span class="chip good">${IC.check}Sudah selesai</span>`:'<span class="chip none">Belum dikerjakan</span>'}${lt.jumlah?`<span class="chip">${lt.jumlah} soal</span>`:''}${lt.menit?`<span class="chip">Sekitar ${lt.menit} menit</span>`:''}</span></div>
-        ${lt.petunjuk&&!lt.selesai?`<p class="pt">${esc(lt.petunjuk)} Form terbuka di tab baru.</p>`:''}
-        <a class="btn${lt.selesai?' tint':''}" href="${esc(safeUrl(lt.link))}" target="_blank" rel="noopener">${IC.ext}${lt.selesai?'Buka lagi':'Kerjakan latihan'}</a></div>`:''
-  ].join('');
-  const bahan=`<div class="bahan"><h3>Belajar di rumah</h3>${bahanItems||'<div class="empty">Materi dan latihan soal untuk pertemuan ini belum tersedia.</div>'}</div>`;
   const prev=M.byNo[n-1], nx=M.byNo[n+1];
   $('#dlg-body').innerHTML=`
     <div class="dlg-h">
@@ -928,21 +947,22 @@ function openMeeting(n){
       ${fokus?`<span class="d">Bidang yang dilatih: ${esc(fokus)}</span>`:''}
     </div>
     ${body}
-    ${st==='libur'?'':bahan}
     <div class="dlg-nav">
       <button type="button" class="btn tint" ${prev?`data-no="${prev.no}"`:'disabled style="opacity:.4"'}>Sebelumnya</button>
       <button type="button" class="btn tint" ${nx?`data-no="${nx.no}"`:'disabled style="opacity:.4"'}>Berikutnya</button>
     </div>`;
   const d=$('#dlg');
   if(!d.open){ try{d.showModal()}catch(e){d.setAttribute('open','')} }
-  $('.dlg-in').scrollTop=0;
+  $('#dlg-body').dataset.n=n;
+  if(!keep) $('.dlg-in').scrollTop=0;
 }
 
 /* ============ AKSI ============ */
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href]');
-  if(a&&D&&D.demo&&/CONTOH/i.test(a.getAttribute('href'))){ e.preventDefault(); toast('Ini tautan contoh. Di versi asli, tombol ini membuka Google Form yang Anda isi di sheet Latihan Soal.'); return }
+  if(a&&D&&D.demo&&/CONTOH/i.test(a.getAttribute('href'))){ e.preventDefault(); toast('Ini tautan contoh. Di versi asli, tombol ini membuka berkas yang ditempel tentor di spreadsheet.'); return }
   const t=e.target.closest('button,[data-no]'); if(!t) return;
+  if(t.dataset.act==='sync'){ $('#refresh').click(); return }
   if(t.dataset.go){ goto(t.dataset.go); return }
   if(t.dataset.g!==undefined){ const b=$('#gb'+t.dataset.g), o=b.dataset.open==='1'; b.dataset.open=o?'0':'1'; t.setAttribute('aria-expanded',String(!o)); return }
   if(t.dataset.view){
@@ -961,7 +981,7 @@ $('#refresh').addEventListener('click',async ev=>{
   if(!CONFIG.API_URL){ toast('Ini tampilan simulasi. Di versi asli, tombol ini mengambil data terbaru dari Google Sheets.'); return }
   await load(true);
 });
-let tt; function toast(m){const el=$('#toast'); el.textContent=m; el.hidden=false; clearTimeout(tt); tt=setTimeout(()=>el.hidden=true,4200)}
+let tt; function toast(m){const el=$('#toast'), host=$('#dlg').open?$('#dlg'):document.body; if(el.parentNode!==host) host.appendChild(el); el.textContent=m; el.hidden=false; clearTimeout(tt); tt=setTimeout(()=>el.hidden=true,4200)}
 
 /* pencarian */
 $('#q').addEventListener('input',e=>{
@@ -996,29 +1016,31 @@ function stamp(iso){
   const g=t=>(p.find(x=>x.type===t)||{}).value;
   return `${g('day')} ${g('month')}, ${g('hour')}.${g('minute')} WIB`;
 }
-async function load(manual){
+async function load(manual,auto){
+  const say=m=>{ if(!auto) toast(m) };
   try{
     if(!CONFIG.API_URL&&!DEMO) throw new Error('belum-tersambung');
     const data=CONFIG.API_URL?await fetchLive():DEMO;
     const sig=JSON.stringify({...data,updatedAt:0});
-    if(D&&sig===SIG){ $('#updated').textContent='Diperbarui '+stamp(data.updatedAt); if(manual) toast('Data sudah yang terbaru.'); return }
+    if(D&&sig===SIG){ $('#updated').textContent='Diperbarui '+stamp(data.updatedAt); if(manual) say('Data sudah yang terbaru.'); return }
     SIG=sig; D=data; M=build(D);
-    const keep=SEL, ym=CAL&&CAL.ym; render(); if(ym!=null){CAL.ym=clampYM(ym);renderCal()}
+    const keep=SEL, ym=CAL&&CAL.ym, dn=$('#dlg').open?+$('#dlg-body').dataset.n:0; render(); if(ym!=null){CAL.ym=clampYM(ym);renderCal()}
     if(manual&&keep){SEL=keep;drawChart();renderPick()}
+    if(dn) openMeeting(dn,true);
     $('#updated').textContent='Diperbarui '+stamp(D.updatedAt);
-    if(manual) toast('Data sudah diperbarui.');
+    if(manual) say('Data sudah diperbarui.');
   }catch(err){
     const m=String(err&&err.message||'');
     const msg=m==='belum-tersambung'?'Website ini belum tersambung ke Google Sheets. Isi alamat web app pada berkas config.js.'
       :/^Link (tidak lengkap|tidak valid)/.test(m)?'Link laporan ini tidak sesuai atau sudah tidak berlaku. Mintalah link terbaru kepada tentor.'
       :'Belum bisa terhubung ke data laporan. Periksa koneksi internet, lalu muat ulang halaman. Bila tetap gagal, hubungi tentor.';
     if(!D) $('#app').innerHTML=`<div class="err"><h2>Laporan belum bisa dibuka</h2><p style="margin-top:8px">${msg}</p></div>`;
-    else toast('Belum bisa memperbarui. Data yang tampil adalah yang terakhir dimuat.');
+    else say('Belum bisa memperbarui. Data yang tampil adalah yang terakhir dimuat.');
   }
 }
 $('#logo-s').src=LOGO; $('#logo-m').src=LOGO;
 load();
-if(CONFIG.API_URL) setInterval(()=>load(true),CONFIG.REFRESH_MS);
+if(CONFIG.API_URL){ setInterval(()=>load(true,true),CONFIG.REFRESH_MS); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) load(true,true) }) }
 </script>
 </body>
 </html>
